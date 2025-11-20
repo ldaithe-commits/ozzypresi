@@ -1,0 +1,257 @@
+<html lang="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ozobots - Spielerische Einführung</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --glass: rgba(255,255,255,0.04);
+      --white: #edf2f7; --muted: #9aa4b2;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,var(--bg),#071019 80%);color:var(--white);display:flex;align-items:center;justify-content:center;padding:24px;transition:background 500ms ease}
+    .green-bg{background:linear-gradient(180deg,#0f4  , #0b6) !important}
+
+    .stage{width:100%;max-width:1100px;margin:0 auto;}
+    .wrap{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+
+    /* Card in der Mitte */
+    .card{background:var(--card);border-radius:20px;padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px);position:relative;overflow:hidden;min-height:260px;transition:transform 400ms cubic-bezier(.2,.9,.2,1)}
+    .card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg, rgba(6,182,212,0.06), transparent);pointer-events:none}
+    .title{font-size:28px;margin:0 0 8px;letter-spacing:-0.3px}
+    .subtitle{color:var(--muted);margin:0 0 18px;font-size:14px}
+
+    ul.bullets{list-style: none;padding:0;margin:0;display:grid;gap:8px}
+    ul.bullets li{padding:10px 12px;border-radius:10px;background:var(--glass);color:var(--white);font-size:16px;display:flex;align-items:flex-start;gap:10px;opacity:0;transform:translateY(10px);animation:popIn 500ms forwards}
+    ul.bullets li::before{content:"•";color:var(--accent);font-weight:700;margin-right:6px}
+
+    @keyframes popIn{to{opacity:1;transform:none}}
+
+    /* Buttons */
+    .controls{display:flex;gap:12px;justify-content:center;margin-top:18px}
+    button.appbtn{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);padding:12px 18px;border-radius:12px;color:var(--white);cursor:pointer;font-size:15px;min-width:90px;box-shadow:0 6px 18px rgba(2,6,23,0.5);transition:transform 140ms,box-shadow 140ms}
+    button.appbtn:active{transform:translateY(2px)}
+    button.primary{background:linear-gradient(90deg,var(--accent),#8b5cf6);border:none}
+
+    /* Small footer-ish area for slide indicator */
+    .footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-top:10px}
+
+    /* Slide fade animation */
+    .slide{display:none}
+    .slide.active{display:block;animation:slideIn 420ms ease}
+    @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+    /* Hilfe overlay */
+    .help-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(200,0,0,0.08);backdrop-filter:blur(2px);pointer-events:none;opacity:0;transition:opacity 240ms}
+    .help-overlay.show{pointer-events:auto;opacity:1}
+    .help-card{background:rgba(180,20,20,0.95);color:#fff;padding:28px;border-radius:16px;max-width:720px;box-shadow:0 20px 60px rgba(0,0,0,0.5);text-align:center;transform:scale(.98);transition:transform 260ms}
+    .help-overlay.show .help-card{transform:none}
+    .help-card h2{margin:0 0 8px;font-size:26px}
+    .help-card p{margin:0 0 12px;color:#ffecec}
+    .hint{font-weight:700;color:#fff}
+
+    /* small responsive */
+    @media (max-width:720px){.card{padding:22px;border-radius:14px}.title{font-size:22px}.help-card{margin:12px}} 
+
+    /* Decorative robot icon */
+    .robot{position:absolute;right:-60px;top:-40px;opacity:0.12;font-size:220px;transform:rotate(-12deg);user-select:none}
+
+    /* subtle pulse for primary button */
+    .primary.pulse{animation:pulse 1.8s infinite}
+    @keyframes pulse{0%{box-shadow:0 6px 18px rgba(139,92,246,0.18)}50%{box-shadow:0 18px 36px rgba(139,92,246,0.06)}100%{box-shadow:0 6px 18px rgba(139,92,246,0.18)}}
+  </style>
+</head>
+<body style="transition: background 250ms ease 0s;" class="">
+  <div class="stage">
+    <div class="wrap">
+
+      <!-- Slide: container card -->
+      <main class="card" role="main" aria-live="polite">
+        <div class="robot">🤖</div>
+
+        <!-- Slide 0: Was ist das -->
+        <section class="slide active" id="s-0">
+          <h1 class="title">Was sind Ozobots?</h1>
+          <p class="subtitle">Kleine, kluge Roboter, die Linien folgen und Farben lesen.</p>
+          <ul class="bullets">
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Ozobots sind winzige Roboter, nicht größer als ein Ei.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Sie fahren auf Der gemalten Schwarzen Linie</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Mit Farben (z.B. Rot, Blau, Grün) folgen sie Befehlen Und können lustige sachen Machen</li>
+          </ul>
+        </section>
+
+        <!-- Slide 1: Was können die -->
+        <section class="slide" id="s-1">
+          <h1 class="title">Was können Ozobots?</h1>
+          <p class="subtitle">Coole Sachen, die du ihnen beibringen kannst.</p>
+          <ul class="bullets">
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Sie folgen Linien und Kurven.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Mit Farbcodes machen sie Tricks (z. B. schneller fahren).</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Man kann ihnen Programmier-Befehle geben – spielerisch!</li>
+          </ul>
+        </section>
+
+        <!-- Slide 2: Was darf ich -->
+        <section class="slide" id="s-2">
+          <h1 class="title">Was darf ich?</h1>
+          <p class="subtitle">Sachen, die sicher und erlaubt sind.</p>
+          <ul class="bullets">
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Mit Stiften Linien malen und ausprobieren.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Sie im Kreis fahren lassen und Spiele erfinden.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Freunde einladen und zusammen programmieren.</li>
+          </ul>
+        </section>
+
+        <!-- Slide 3: Was ist verboten -->
+        <section class="slide" id="s-3">
+          <h1 class="title">Was ist verboten?</h1>
+          <p class="subtitle">Darauf musst du aufpassen — damit nichts kaputt geht.</p>
+          <ul class="bullets">
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Nicht ins Wasser tauchen lassen oder nass machen.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Nicht fallen lassen oder gegen harte Dinge stoßen.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Nicht an den Elektronik-Teilen herumziehen.</li>
+          </ul>
+        </section>
+
+        <!-- Slide 4: Los geht's -->
+        <section class="slide" id="s-4">
+          <h1 class="title">Los geht's!</h1>
+          <p class="subtitle">Bereit? Drück den Start-Button und fang an.</p>
+          <ul class="bullets">
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Nimm dein Ozobot und lege eine Linie auf Papier.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Zeichne bunte Farbcodes, um Tricks zu machen.</li>
+            <li style="animation: 500ms ease 0s 1 normal forwards running popIn;">Hab Spaß und probiere Neues aus.</li>
+          </ul>
+          <div style="margin-top:18px;display:flex;justify-content:center">
+            <button id="startBtn" class="appbtn primary pulse">Start</button>
+          </div>
+        </section>
+
+        <div class="controls" role="group" aria-label="Präsentationssteuerung">
+          <button id="backBtn" class="appbtn" aria-pressed="false">Zurück</button>
+          <button id="helpBtn" class="appbtn" aria-pressed="false">Hilfe</button>
+          <button id="nextBtn" class="appbtn" aria-pressed="false">Weiter</button>
+        </div>
+
+        <div class="footer">
+          <div id="slideIndicator">Folie 1 / 5</div>
+          <div class="muted">Erstellt Von: Lewis &amp; Lennart</div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Hilfe Overlay -->
+  <div id="help" class="help-overlay" aria-hidden="true">
+    <div class="help-card" role="dialog" aria-modal="true">
+      <h2>HILFE angefordert</h2>
+      <p>Personal ist unterwegs. Bitte warte einen Moment.</p>
+      <p class="hint">Hilfe <strong>Ist</strong> Gleich <strong></strong>da.</p>
+    </div>
+  </div>
+
+  <script>
+    // Grundfunktionen: Slides, Navigation, Hilfe, Start-Button
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let idx = 0;
+
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const helpBtn = document.getElementById('helpBtn');
+    const helpOverlay = document.getElementById('help');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const startBtn = document.getElementById('startBtn');
+
+    function show(i){
+      slides.forEach((s,ii)=>{
+        s.classList.toggle('active', ii===i);
+      });
+      idx = i;
+      slideIndicator.textContent = `Folie ${idx+1} / ${total}`;
+      // animate bullets inside active slide (reset small animation)
+      const bullets = slides[i].querySelectorAll('.bullets li');
+      bullets.forEach((li, j)=>{li.style.animationDelay=(80+80*j)+'ms';li.style.animation='none';void li.offsetWidth;li.style.animation='popIn 500ms forwards';});
+    }
+
+    backBtn.addEventListener('click', ()=> show(Math.max(0, idx-1)));
+    nextBtn.addEventListener('click', ()=> show(Math.min(total-1, idx+1)));
+
+    helpBtn.addEventListener('click', ()=>{
+      openHelp();
+    });
+
+    function openHelp(){
+      helpOverlay.classList.add('show');
+      helpOverlay.setAttribute('aria-hidden','false');
+      // fullscreen red flash effect
+      document.body.style.transition='background 200ms ease';
+      document.body.style.background='linear-gradient(180deg, #ff4d4d44, #ff1a1a44)';
+    }
+    function closeHelp(){
+      helpOverlay.classList.remove('show');
+      helpOverlay.setAttribute('aria-hidden','true');
+      document.body.style.transition='background 250ms ease';
+      // restore default background by removing inline style
+      document.body.style.background='';
+    }
+
+    // keyboard listener for exit combo: Ctrl + Alt + Q OR '@' key
+    window.addEventListener('keydown', (ev)=>{
+      // for Macs, ctrlKey usually maps to control; we follow instruction Strg = Ctrl
+      if(ev.ctrlKey && ev.altKey && (ev.key.toLowerCase()==='q')){
+        if(helpOverlay.classList.contains('show')) closeHelp();
+      }
+      if(ev.key === '@'){
+        if(helpOverlay.classList.contains('show')) closeHelp();
+      }
+    });
+
+    // Also allow clicking on overlay background to not close (must use keys) — but pressing Escape will not close
+    helpOverlay.addEventListener('click', (e)=>{
+      // click on overlay does nothing — forces kids to use the key combo
+      e.stopPropagation();
+    });
+
+    // Start button: only change background to green and keep everything else
+    startBtn.addEventListener('click', ()=>{
+      document.body.classList.add('green-bg');
+      startBtn.disabled=true;startBtn.textContent='Gestartet';
+      setTimeout(()=>startBtn.classList.remove('pulse'),800);
+    });
+
+    // Taste "1" setzt Präsentation komplett zurück
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === '1'){
+        // Hintergrund zurücksetzen
+        document.body.classList.remove('green-bg');
+        // Startbutton resetten
+        startBtn.disabled = false;
+        startBtn.textContent = 'Start';
+        startBtn.classList.add('pulse');
+        // Hilfe schließen, falls offen
+        if(helpOverlay.classList.contains('show')) closeHelp();
+        // Zur Folie 0 zurück
+        show(0);
+      }
+    });
+
+    // small keyboard nav: left/right arrows: left/right arrows
+    window.addEventListener('keyup',(e)=>{
+      if(e.key === 'ArrowLeft') backBtn.click();
+      if(e.key === 'ArrowRight') nextBtn.click();
+    });
+
+    // initial animate bullets
+    show(0);
+
+    // Accessibility: focus order and aria labels
+    [backBtn, helpBtn, nextBtn].forEach(b=>b.setAttribute('aria-pressed','false'));
+
+    // polite hint for first time: briefly pulse the help button to show it's there
+    setTimeout(()=>{helpBtn.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:900,iterations:1})},1200);
+  </script>
+
+
+</body></html>
